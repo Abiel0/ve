@@ -1,0 +1,36 @@
+# Node and build artifacts
+node_modules/
+dist/
+build/
+coverage/
+.DS_Store
+*.log
+*.tsbuildinfo
+tsc-errors.txt
+tsc-output.txt
+metadata.json
+
+# Environment and Secrets
+.env*
+!.env.example
+*.local
+*.json.key
+service-account.json
+*.p12
+*.pem
+*.jks
+
+# Firebase and Functions
+.firebase/
+.firebaserc
+functions/node_modules/
+functions/lib/
+functions/.env*
+firebase-debug.log*
+firebaserc
+
+# OS and Editors
+Thumbs.db
+.vscode/
+.idea/
+.DS_Store

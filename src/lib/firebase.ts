@@ -1,0 +1,17 @@
+import { initializeApp } from 'firebase/app';
+import { getAuth, GoogleAuthProvider } from 'firebase/auth';
+import { getFirestore } from 'firebase/firestore';
+
+const firebaseConfig = {
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY || "AIzaSyCB-3vbRGjAmwAMigMkkpORKft3Nti0Le8",
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN || "echoaccent-backend-v1.firebaseapp.com",
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID || "echoaccent-backend-v1",
+  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET || "echoaccent-backend-v1.firebasestorage.app",
+  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID || "908081333789",
+  appId: import.meta.env.VITE_FIREBASE_APP_ID || "1:908081333789:web:a8ce89384af8fd486968f4"
+};
+
+const app = initializeApp(firebaseConfig);
+export const auth = getAuth(app);
+export const db = getFirestore(app);
+export const googleProvider = new GoogleAuthProvider();

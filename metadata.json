@@ -1,0 +1,7 @@
+{
+  "name": "EchoAccent AI",
+  "description": "AI-powered English pronunciation coach with British and American accent training, IPA support, and detailed phonetic feedback.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
