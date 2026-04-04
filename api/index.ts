@@ -35,7 +35,7 @@ const app = express();
 app.use(cors({ origin: true }));
 
 // Checkout Session creation
-app.post("/api/create-checkout-session", express.json(), async (req, res) => {
+app.post("/create-checkout-session", express.json(), async (req, res) => {
   const { uid } = req.body;
 
   if (!uid) {
@@ -75,7 +75,7 @@ app.post("/api/create-checkout-session", express.json(), async (req, res) => {
 
 // Stripe Webhook
 // NOTE: We use express.raw for the webhook to verify the signature
-app.post("/api/webhook", express.raw({ type: "application/json" }), async (req, res) => {
+app.post("/webhook", express.raw({ type: "application/json" }), async (req, res) => {
   const sig = req.headers["stripe-signature"];
   const endpointSecret = process.env.STRIPE_WEBHOOK_SECRET;
 
@@ -116,6 +116,11 @@ app.post("/api/webhook", express.raw({ type: "application/json" }), async (req, 
   }
 
   return res.json({ received: true });
+});
+
+// Fallback for 404s to ensure JSON is always returned
+app.use((req, res) => {
+  res.status(404).json({ error: `Route ${req.method} ${req.url} not found` });
 });
 
 export default app;

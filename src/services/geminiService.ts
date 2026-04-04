@@ -126,6 +126,9 @@ export const geminiService = {
         }
       });
 
+      if (!response.text) {
+        throw new Error("No text content in response");
+      }
       return JSON.parse(response.text);
     });
   },
@@ -248,6 +251,9 @@ export const geminiService = {
         }
       });
 
+      if (!response.text) {
+        throw new Error("No text content in response");
+      }
       return JSON.parse(response.text);
     });
   }
